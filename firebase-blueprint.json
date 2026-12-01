@@ -1,0 +1,177 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized My Town administrator record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "description": "Admin email address" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "email", "createdAt"]
+    },
+    "AppUser": {
+      "title": "AppUser",
+      "description": "My Town customer, shop owner, or admin profile",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "address": { "type": "string" },
+        "role": { "type": "string", "enum": ["CUSTOMER", "SHOP_OWNER", "ADMIN"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "role", "active", "createdAt", "updatedAt"]
+    },
+    "ShopCategory": {
+      "title": "ShopCategory",
+      "description": "Marketplace category taxonomy",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "colorHex": { "type": "integer" },
+        "sortOrder": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "iconKey", "colorHex", "sortOrder", "active", "createdAt", "updatedAt"]
+    },
+    "Shop": {
+      "title": "Shop",
+      "description": "Local shop listing in My Town",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "location": { "type": "string" },
+        "contactNumber": { "type": "string" },
+        "openingHours": { "type": "string" },
+        "description": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "featured": { "type": "boolean" },
+        "rating": { "type": "number" },
+        "estimatedMinutes": { "type": "integer" },
+        "openNow": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name", "category", "location", "contactNumber", "openingHours",
+        "ownerId", "ownerName", "status", "featured", "rating",
+        "estimatedMinutes", "openNow", "createdAt", "updatedAt"
+      ]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Product sold by a local shop",
+      "type": "object",
+      "properties": {
+        "shopId": { "type": "string" },
+        "shopName": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "shopStatus": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "category": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "unit": { "type": "string" },
+        "stock": { "type": "integer" },
+        "imageUrl": { "type": "string" },
+        "popular": { "type": "boolean" },
+        "available": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "shopId", "shopName", "ownerId", "shopStatus", "category",
+        "name", "price", "unit", "stock", "popular", "available",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order with home delivery and Cash on Delivery / WhatsApp tracking",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "deliveryAddress": { "type": "string" },
+        "items": { "type": "array" },
+        "shopOwnerIds": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "deliveryCharge": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "ACCEPTED", "PREPARING", "DISPATCHED", "DELIVERED"] },
+        "notes": { "type": "string" },
+        "orderedViaWhatsApp": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "customerId", "customerName", "phoneNumber", "deliveryAddress",
+        "items", "shopOwnerIds", "subtotal", "deliveryCharge",
+        "totalAmount", "paymentMethod", "status", "orderedViaWhatsApp",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "DeliveryConfig": {
+      "title": "DeliveryConfig",
+      "description": "Admin-configurable local delivery charges and WhatsApp support settings",
+      "type": "object",
+      "properties": {
+        "baseDeliveryCharge": { "type": "number" },
+        "freeDeliveryThreshold": { "type": "number" },
+        "freeDeliveryEnabled": { "type": "boolean" },
+        "estimatedDeliveryTime": { "type": "string" },
+        "whatsappSupportNumber": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "baseDeliveryCharge", "freeDeliveryThreshold", "freeDeliveryEnabled",
+        "estimatedDeliveryTime", "whatsappSupportNumber", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Administrator registry"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/AppUser" },
+      "description": "User profiles containing contact and delivery address PII"
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/ShopCategory" },
+      "description": "Marketplace shop categories"
+    },
+    "/shops/{shopId}": {
+      "schema": { "$ref": "#/entities/Shop" },
+      "description": "Registered local shops"
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Shop products"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders"
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/DeliveryConfig" },
+      "description": "Delivery configuration document (settings/delivery)"
+    }
+  }
+}
